@@ -28,7 +28,7 @@ public class StandInitKQ {
                 new MovesetBuilder()
                         .addHumanoidStandStuff()
                         .addItemUsage()
-                        .addAbility("punch", ModStandAbilities.PUNCH,
+                        .addAbility("punch", AddonStandAbilities.KQ_PUNCH,
                                 punch -> {
                                     punch.setDefaultPhaseLength(ActionPhase.WINDUP, 10);
                                     punch.setDefaultPhaseLength(ActionPhase.RECOVERY, 10);
