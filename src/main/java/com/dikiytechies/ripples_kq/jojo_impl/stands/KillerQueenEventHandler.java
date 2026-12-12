@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class KillerQueenEventHandler {
 
-    @SubscribeEvent(priority = EventPriority.LOW)
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void plantBomb(EntityInvulnerabilityCheckEvent event) {
         if (!event.isInvulnerable()) {
             if (event.getSource().getEntity() instanceof StandEntity standEntity &&

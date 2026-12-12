@@ -7,6 +7,7 @@ import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInsta
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class BombEffect extends StandEffectInstance {
     public BombEffect(@NotNull EntityCustomEffectType<?> effectType) {
@@ -44,6 +45,20 @@ public class BombEffect extends StandEffectInstance {
                 KillerQueenUtil.explode(entity, userPower);
                 this.remove();
             }
+        }
+    }
+
+    public void explode(@NotNull Entity target) {
+        if (!target.level().isClientSide()) {
+            KillerQueenUtil.explode(target, userPower);
+            this.remove();
+        }
+    }
+
+    public void explode(@NotNull Entity target, @Nullable Entity directEntity) {
+        if (!target.level().isClientSide()) {
+            KillerQueenUtil.explode(target, directEntity, userPower);
+            this.remove();
         }
     }
 }

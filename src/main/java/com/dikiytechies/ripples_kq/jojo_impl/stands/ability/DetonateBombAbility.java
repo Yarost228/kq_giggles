@@ -74,6 +74,13 @@ public class DetonateBombAbility extends StandEntityAbility {
     }
 
     public static class BombExplosion extends CustomExplosion {
+        private boolean damageDirectEntity = true;
+
+        public BombExplosion(Level level, @Nullable Entity source, @Nullable DamageSource damageSource, double x, double y, double z, float radius, boolean fire, BlockInteraction blockInteraction, boolean damageDirectEntity) {
+            super(level, source, damageSource, x, y, z, radius, fire, blockInteraction);
+            this.damageDirectEntity = damageDirectEntity;
+        }
+
         public BombExplosion(Level level, @Nullable Entity source, @Nullable DamageSource damageSource, double x, double y, double z, float radius, boolean fire, BlockInteraction blockInteraction) {
             super(level, source, damageSource, x, y, z, radius, fire, blockInteraction);
         }
@@ -112,7 +119,8 @@ public class DetonateBombAbility extends StandEntityAbility {
         @Override
         protected List<Entity> getAffectedEntities(AABB area) {
             List<Entity> list = super.getAffectedEntities(area);
-            list.add(getDirectSourceEntity());
+            if (damageDirectEntity)
+                list.add(getDirectSourceEntity());
             return list;
         }
 

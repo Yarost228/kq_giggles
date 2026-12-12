@@ -1,6 +1,7 @@
 package com.dikiytechies.ripples_kq.init.power;
 
 import com.dikiytechies.ripples_kq.RipplesAddon;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.ContactBombAbility;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.PlantItemAbility;
 import com.github.standobyte.jojo.core.JojoRegistries;
@@ -16,4 +17,7 @@ public class AddonStandAbilities {
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<PlantItemAbility>> PLANT_ITEM_BOMB = ABILITIES.register(
             "kq_plant_item_bomb", key -> new AbilityType<>(key, PlantItemAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ContactBombAbility>> CONTACT_BOMB = ABILITIES.register(
+            "kq_contact_bomb", key -> new AbilityType<>(key, ContactBombAbility::new));
 }

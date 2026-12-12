@@ -45,6 +45,7 @@ public class StandInitKQ {
                         .addAbility("grab", ModStandAbilities.GRAB)
 
                         .addAbility("detonate_bomb", AddonStandAbilities.DETONATE_BOMB)
+                        .addAbility("contact_bomb", AddonStandAbilities.CONTACT_BOMB)
 
                         .addAbility("plant_item_bomb", AddonStandAbilities.PLANT_ITEM_BOMB)
 
@@ -61,6 +62,7 @@ public class StandInitKQ {
 
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
                         .addToHotbar("detonate_bomb", 0, InputMethod.CLICK) // not going to replace it. Having this here causes low latency
+                        .addHotbarSlotVariation("contact_bomb", "detonate_bomb", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                         .finalizeControlScheme()
 
                         .addSkill(StandUnlockableSkill.startingAbility("punch"))

@@ -100,20 +100,37 @@ public class KillerQueenUtil {
 //        }
     }
 
-    public static void explode(@NotNull Entity entity, @Nullable StandPower power) {
+    public static void explode(@NotNull Entity entity, @Nullable Entity directEntity, @Nullable StandPower power) {
         if (power != null) {
             if (!entity.level().isClientSide()) {
                 Vec3 pos = entity.position();
                 StandEntity stand = power.getSummonedStandEntity();
 
+                boolean damageDirectEntity = true;
+                if (directEntity == null) {
+                    directEntity = entity;
+                } else damageDirectEntity = false;
                 DamageSource source = new DamageSource(DamageUtil.type(entity.level(), AddonDamageTypes.STAND_EXPLOSION),
                         entity, stand, pos);
-                DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(entity.level(), entity, source, pos.x, pos.y, pos.z,
-                        5.0f, false, Explosion.BlockInteraction.KEEP);
+                DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(entity.level(), directEntity, source, pos.x, pos.y, pos.z,
+                        5.0f, false, Explosion.BlockInteraction.KEEP, damageDirectEntity);
                 pos = pos.add(0.0, entity.getBbHeight() / 2, 0.0);
                 PacketDistributor.sendToPlayersTrackingEntity(entity, new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null)); // the fuck knockback is not calculated if wa already have explosion in args
                 explosion.explode();
             }
         }
     }
+
+    public static void explode(@NotNull Entity entity, @Nullable StandPower power) {
+        KillerQueenUtil.explode(entity, null, power);
+    }
+//    accessTransformer, my beloved
+//    public static <T extends StandEffectInstance> Stream<T> getEffectsTargetedBy(Entity targetEntity, EntityCustomEffectType<T> type) {
+//        return (Stream<T>) getEffectsReadOnly(targetEntity).filter(effect -> effect.effectType == type);
+//    }
+//
+//    public static Stream<StandEffectInstance> getEffectsReadOnly(Entity targetEntity) {
+//        AttachmentType<StandEffectsTarget> type = ModDataAttachmentTypes.STAND_EFFECTS_TARGET.get();
+//        return targetEntity.hasData(type) ? targetEntity.getData(type).standEffectsTargetedBy.stream() : Stream.empty();
+//    }
 }
