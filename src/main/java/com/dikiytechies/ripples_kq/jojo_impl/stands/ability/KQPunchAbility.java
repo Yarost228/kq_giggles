@@ -27,6 +27,9 @@ public class KQPunchAbility extends StandEntityPunchAbility {
         protected boolean hitBlock(ActionTarget target, Level level, StandEntity stand) {
             BlockPos blockPos = target.getBlockPos();
             BlockState blockState = level.getBlockState(blockPos);
+            BlockPosState prevState = new BlockPosState(blockPos, blockState, 0);
+
+            boolean canDestroy = super.hitBlock(target, level, stand);
 
             StandPower power = stand.getUserPower();
             if (power != null) {
@@ -34,7 +37,15 @@ public class KQPunchAbility extends StandEntityPunchAbility {
                         new BombEffect.BlockTarget(blockState, blockPos)));
             }
 
-            return super.hitBlock(target, level, stand);
+            return canDestroy;
+        }
+
+        private boolean isTargetBroken(ActionTarget target) {
+
+        }
+
+        private boolean isBroken(BlockPosState block) {
+            return block.blockState() != level().getBlockState(block.blockPos());
         }
     }
 }
