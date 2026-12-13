@@ -2,6 +2,7 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
 import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
+import com.github.standobyte.jojo.config.RotpConfig;
 import com.github.standobyte.jojo.config.core.types.ConfigBool;
 import com.github.standobyte.jojo.config.core.types.ConfigInt;
 import com.github.standobyte.jojo.config.stand.AbilityConfigField;
@@ -17,6 +18,7 @@ import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -138,6 +140,18 @@ public class DetonateBombAbility extends StandEntityAbility {
         @Override
         public ResourceLocation getExplosionType() {
             return AddonCustomExplosions.KQ_BOMB;
+        }
+
+        @Override
+        public void explode() {
+            if (this.getIndirectSourceEntity() instanceof StandEntity stand) {
+                StandPower power = stand.getUserPower();
+                if (power != null && power.getUser() != null) {
+                    if (RotpConfig.canStandBreakBlocks(power.getUser()))
+                        getToBlow().add(new BlockPos((int) center().x, (int) center().y, (int) center().z));
+                }
+            }
+            super.explode();
         }
     }
 }
