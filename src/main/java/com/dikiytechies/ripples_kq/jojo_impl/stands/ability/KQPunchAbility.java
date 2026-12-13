@@ -27,25 +27,42 @@ public class KQPunchAbility extends StandEntityPunchAbility {
         protected boolean hitBlock(ActionTarget target, Level level, StandEntity stand) {
             BlockPos blockPos = target.getBlockPos();
             BlockState blockState = level.getBlockState(blockPos);
-            BlockPosState prevState = new BlockPosState(blockPos, blockState, 0);
 
             boolean canDestroy = super.hitBlock(target, level, stand);
-
             StandPower power = stand.getUserPower();
-            if (power != null) {
-                power.userStandEffects.addEffect(BombEffect.addEffect(power).withBlock(
-                        new BombEffect.BlockTarget(blockState, blockPos)));
-            }
 
+            BlockPos plantPos = null;
+            BlockState plantState = null;
+
+            if (!isTargetBroken(level, target, blockPos, blockState)) {
+                plantPos = blockPos;
+                plantState = blockState;
+            } /*else {
+                var aim = LivingComponentAction.getAim(stand);
+                if (aim != null) {
+                    ActionTarget nextTarget = aim.getTarget();
+                    if (nextTarget.getType() == ActionTarget.TargetType.BLOCK) {
+                    plantPos = nextTarget.getBlockPos();
+                    plantState = level.getBlockState(plantPos);
+                    }
+                }
+            }*/
+
+            plantBomb(power, plantState, plantPos);
             return canDestroy;
         }
 
-        private boolean isTargetBroken(ActionTarget target) {
-
+        private boolean isTargetBroken(Level level, ActionTarget target, BlockPos prevPos, BlockState prevState) {
+            BlockPos blockPos = target.getBlockPos();
+            BlockState blockState = level.getBlockState(blockPos);
+            return !(blockPos.equals(prevPos) && blockState.equals(prevState));
         }
 
-        private boolean isBroken(BlockPosState block) {
-            return block.blockState() != level().getBlockState(block.blockPos());
+        private void plantBomb(StandPower power, BlockState blockState, BlockPos blockPos) {
+            if (power != null && blockPos != null && blockState != null) {
+                power.userStandEffects.addEffect(BombEffect.addEffect(power).withBlock(
+                        new BombEffect.BlockTarget(blockState, blockPos)));
+            }
         }
     }
 }

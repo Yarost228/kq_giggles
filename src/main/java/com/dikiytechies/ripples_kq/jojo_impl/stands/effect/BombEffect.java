@@ -44,7 +44,7 @@ public class BombEffect extends StandEffectInstance implements SyncedDataHolderE
         if (!this.level.isClientSide() && getBombType() == null) this.remove();
     }
 
-    @Override
+    @Override @SuppressWarnings("all")
     protected void tick() {
         if (!level.isClientSide()) {
             boolean hasTarget = switch (getBombType()) {
@@ -53,7 +53,12 @@ public class BombEffect extends StandEffectInstance implements SyncedDataHolderE
                 case null -> false;
             };
 
-            if (userPower == null || !hasTarget) {
+            boolean targetChanged = false;
+            if (getBombType() == BombType.BLOCK) {
+                targetChanged = getBlock().blockState() != level.getBlockState(getBlock().blockPos());
+            }
+
+            if (userPower == null || !hasTarget || targetChanged) {
                 this.remove();
                 return;
             }
