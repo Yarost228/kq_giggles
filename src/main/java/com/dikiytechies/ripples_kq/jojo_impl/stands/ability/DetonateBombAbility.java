@@ -29,6 +29,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Objects;
 
 public class DetonateBombAbility extends StandEntityAbility {
     @AbilityConfigField
@@ -122,6 +123,11 @@ public class DetonateBombAbility extends StandEntityAbility {
             if (damageDirectEntity)
                 list.add(getDirectSourceEntity());
             return list;
+        }
+
+        @Override
+        protected void filterEntities(List<Entity> entities) {
+            entities.removeAll(entities.stream().filter(Objects::isNull).toList());
         }
 
         @Override

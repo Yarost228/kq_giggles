@@ -3,9 +3,11 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.client;
 import com.dikiytechies.ripples_kq.RipplesAddon;
 import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.client.ui.utils.GuiIcon;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -36,7 +38,11 @@ public class BombMarkerRenderer extends MarkerRenderer {
     @Override
     protected void updatePositions(List<MarkerInstance> list, float partialTick) {
         fillWithStandEffectTargets(list, partialTick, AddonStandEffects.EFFECT_KQ_BOMB.get(), 32, mc, false);
+        fillWithItemTrackers(list, partialTick);
+        fillWithBlockMarkers(list, partialTick);
+    }
 
+    private void fillWithItemTrackers(List<MarkerInstance> list, float partialTick) {
         if (mc.player == null || mc.level == null) return;
         UUID trackerId = mc.player.getData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get());
         if (!trackerId.equals(RipplesAddon.DEFAULT_UUID)) {
@@ -49,5 +55,15 @@ public class BombMarkerRenderer extends MarkerRenderer {
                 }
             });
         }
+    }
+
+    private void fillWithBlockMarkers(List<MarkerInstance> list, float partialTick) {
+        if (mc.player == null || mc.level == null) return;
+        StandPower power = StandPower.get(mc.player);
+        if (power == null) return;
+
+        var effects = power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get());
+        effects.filter(e -> e.getBombType() == BombEffect.BombType.BLOCK && e.getBlock() != null)
+                .forEach(e -> list.add(new MarkerInstance(blockMarkerPos(e.getBlock().blockPos))));
     }
 }

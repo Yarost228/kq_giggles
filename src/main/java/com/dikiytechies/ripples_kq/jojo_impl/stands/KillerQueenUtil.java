@@ -20,6 +20,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
@@ -124,6 +125,23 @@ public class KillerQueenUtil {
     public static void explode(@NotNull Entity entity, @Nullable StandPower power) {
         KillerQueenUtil.explode(entity, null, power);
     }
+
+    public static void explode(@NotNull BombEffect.BlockTarget blockTarget, @Nullable StandPower power) {
+        if (power != null) {
+            Level level = power.getUser().level();
+            if (!level.isClientSide()) {
+                Vec3 pos = blockTarget.blockPos.getCenter();
+                StandEntity stand = power.getSummonedStandEntity();
+                DamageSource source = new DamageSource(DamageUtil.type(level, AddonDamageTypes.STAND_EXPLOSION),
+                        null, stand, pos);
+                DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(level, null, source, pos.x, pos.y, pos.z,
+                        5.0f, false, Explosion.BlockInteraction.KEEP);
+                PacketDistributor.sendToPlayersTrackingChunk((ServerLevel) level, level.getChunkAt(blockTarget.blockPos).getPos(), new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null));
+                explosion.explode();
+            }
+        }
+    }
+
 //    accessTransformer, my beloved
 //    public static <T extends StandEffectInstance> Stream<T> getEffectsTargetedBy(Entity targetEntity, EntityCustomEffectType<T> type) {
 //        return (Stream<T>) getEffectsReadOnly(targetEntity).filter(effect -> effect.effectType == type);

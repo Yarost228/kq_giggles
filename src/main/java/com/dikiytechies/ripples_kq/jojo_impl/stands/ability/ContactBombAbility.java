@@ -1,6 +1,7 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
 import com.dikiytechies.ripples_kq.RipplesAddon;
+import com.dikiytechies.ripples_kq.init.AddonDamageTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -17,6 +18,7 @@ import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInsta
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectsTarget;
 import com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -94,7 +96,8 @@ public class ContactBombAbility extends StandEntityAbility {
                 // the hell stando used LivingEntities for this
                 var bombEffect = StandEffectsTarget.getEffectsTargetedBy(target, AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny();
                 bombEffect.ifPresent(effect -> {
-                    if (effect.getStandUser() == attacker || attacker.equals(effect.getUserPower().getSummonedStandEntity())) return;
+                    if (effect.getStandUser() == attacker || attacker.equals(effect.getUserPower().getSummonedStandEntity()) ||
+                            event.getSource().type().equals(DamageUtil.type(effect.level, AddonDamageTypes.STAND_EXPLOSION).value())) return;
                     if (effect.getUserPower().userStandEffects.getEffectOfType(AddonStandEffects.EFFECT_CONTACT_BOMB_TOGGLE.get()).isPresent())
                         effect.explode(attacker, target);
                 });

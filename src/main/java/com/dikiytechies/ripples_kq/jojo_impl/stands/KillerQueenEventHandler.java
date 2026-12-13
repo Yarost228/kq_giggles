@@ -26,8 +26,7 @@ public class KillerQueenEventHandler {
                     standEntity.getUserPower().getPowerType() == AddonStands.KILLER_QUEEN.get() &&
                     !event.getSource().typeHolder().equals(DamageUtil.type(standEntity.level(), AddonDamageTypes.STAND_EXPLOSION))) {
                 StandPower power = standEntity.getUserPower();
-                KillerQueenUtil.removeBombs(power);
-                power.userStandEffects.addEffect(new BombEffect().withTarget(event.getEntity()).withStand(power));
+                power.userStandEffects.addEffect(BombEffect.addEffect(power).withTarget(event.getEntity()));
             }
         }
     }

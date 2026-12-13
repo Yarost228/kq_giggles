@@ -13,6 +13,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
 import java.util.UUID;
@@ -55,6 +56,11 @@ public class RipplesAddon {
 //        }
 
         AddonStands.addStandConfigs(event);
+    }
+
+    @SubscribeEvent
+    private void registerNetwork(RegisterPayloadHandlersEvent event) {
+        AddonPackets.register(event);
     }
 
     public static ResourceLocation resLoc(String name) {
