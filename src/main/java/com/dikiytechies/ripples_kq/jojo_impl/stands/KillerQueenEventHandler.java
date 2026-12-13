@@ -4,6 +4,7 @@ import com.dikiytechies.ripples_kq.RipplesAddon;
 import com.dikiytechies.ripples_kq.init.AddonDamageTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStands;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.TouchAbility;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
 import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -21,7 +22,7 @@ public class KillerQueenEventHandler {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void plantBomb(EntityInvulnerabilityCheckEvent event) {
-        if (!event.isInvulnerable()) {
+        if (!event.isInvulnerable() && !TouchAbility.TOUCH_ONLY_BOMB_PLANT.get()) {
             if (event.getSource().getEntity() instanceof StandEntity standEntity &&
                     standEntity.getUserPower().getPowerType() == AddonStands.KILLER_QUEEN.get() &&
                     !event.getSource().typeHolder().equals(DamageUtil.type(standEntity.level(), AddonDamageTypes.STAND_EXPLOSION))) {

@@ -25,6 +25,8 @@ public class KQPunchAbility extends StandEntityPunchAbility {
 
         @Override
         protected boolean hitBlock(ActionTarget target, Level level, StandEntity stand) {
+            if (TouchAbility.TOUCH_ONLY_BOMB_PLANT.get()) return super.hitBlock(target, level, stand);
+
             BlockPos blockPos = target.getBlockPos();
             BlockState blockState = level.getBlockState(blockPos);
 

@@ -16,8 +16,12 @@
   "ripples_kq.config.plant_item_bomb#DESTROY_BOMB_ITEM": "Destroy bomb item",
   "ripples_kq.config.plant_item_bomb#DESTROY_BOMB_ITEM.tooltip": "Rather detonation would destroy explosion source item.",
 
+  "ripples_kq.config.touch#TOUCH_ONLY_BOMB_PLANT": "Touch only bomb plant",
+  "ripples_kq.config.touch#TOUCH_ONLY_BOMB_PLANT.tooltip": "Disables Killer Queen being able to plant bombs not only with touch.",
+
   "jojo_ripples.ability.detonate_bomb": "Detonate",
   "jojo_ripples.ability.plant_item_bomb": "Plant Item Bomb",
+  "jojo_ripples.ability.touch": "Touch",
 
   "character.ripples_kq.kira_yoshikage": "Kira Yoshikage",
   "character.ripples_kq.kira_yoshikage.short": "Kira",
