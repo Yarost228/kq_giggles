@@ -49,12 +49,15 @@ public class StandInitKQ {
 
                         .addAbility("plant_item_bomb", AddonStandAbilities.PLANT_ITEM_BOMB)
 
+                        .addAbility("touch", AddonStandAbilities.TOUCH)
+
                         .makeControlScheme("hotbar")
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
+                        .bind("touch", InputMethod.HOLD, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
                         .bind("heavy_punch", InputMethod.CLICK, InputKey.RMB)
-                        .bind("detonate_bomb", InputMethod.HOLD, InputKey.RMB)
-                        .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+                        .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
+                        .bind("detonate_bomb", InputMethod.HOLD, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
                         .bind("guard", InputMethod.CLICK, InputKey.MMB)
                         .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 

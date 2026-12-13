@@ -60,7 +60,7 @@ public class KQPunchAbility extends StandEntityPunchAbility {
 
         private void plantBomb(StandPower power, BlockState blockState, BlockPos blockPos) {
             if (power != null && blockPos != null && blockState != null) {
-                power.userStandEffects.addEffect(BombEffect.addEffect(power).withBlock(
+                power.userStandEffects.addEffect(BombEffect.createEffect(power).withBlock(
                         new BombEffect.BlockTarget(blockState, blockPos)));
             }
         }

@@ -34,7 +34,7 @@ public class BombEffect extends StandEffectInstance implements SyncedDataHolderE
         this(AddonStandEffects.EFFECT_KQ_BOMB.get());
     }
 
-    public static BombEffect addEffect(StandPower power) {
+    public static BombEffect createEffect(StandPower power) {
         KillerQueenUtil.removeBombs(power);
         return (BombEffect) new BombEffect().withStand(power);
     }

@@ -1,10 +1,7 @@
 package com.dikiytechies.ripples_kq.init.power;
 
 import com.dikiytechies.ripples_kq.RipplesAddon;
-import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.ContactBombAbility;
-import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility;
-import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.PlantItemAbility;
-import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.KQPunchAbility;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.*;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -24,4 +21,7 @@ public class AddonStandAbilities {
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<ContactBombAbility>> CONTACT_BOMB = ABILITIES.register(
             "kq_contact_bomb", key -> new AbilityType<>(key, ContactBombAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<TouchAbility>> TOUCH = ABILITIES.register(
+            "kq_touch", key -> new AbilityType<>(key, TouchAbility::new));
 }

@@ -24,12 +24,17 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -144,14 +149,27 @@ public class DetonateBombAbility extends StandEntityAbility {
 
         @Override
         public void explode() {
-            if (this.getIndirectSourceEntity() instanceof StandEntity stand) {
+            if (this.damageSource.getEntity() instanceof StandEntity stand) {
                 StandPower power = stand.getUserPower();
                 if (power != null && power.getUser() != null) {
                     if (RotpConfig.canStandBreakBlocks(power.getUser()))
-                        getToBlow().add(new BlockPos((int) center().x, (int) center().y, (int) center().z));
+                        explodeSourceBlock(stand.level());
                 }
             }
             super.explode();
+        }
+
+        private void explodeSourceBlock(Level level) {
+            List<Pair<ItemStack, BlockPos>> dropPositions = new ArrayList<>();
+
+            BlockPos blockPos = new BlockPos((int) Math.floor(center().x), (int) Math.floor(center().y), (int) Math.floor(center().z));
+            BlockState blockState = level.getBlockState(blockPos);
+            blockState.onExplosionHit(level, blockPos, this,
+                    (item, _blockPos) -> addOrAppendStack(dropPositions, item, _blockPos));
+
+            for (Pair<ItemStack, BlockPos> pair : dropPositions) {
+                Block.popResource(level, pair.getRight(), pair.getLeft());
+            }
         }
     }
 }
