@@ -130,13 +130,13 @@ public class KillerQueenUtil {
         if (power != null) {
             Level level = power.getUser().level();
             if (!level.isClientSide()) {
-                Vec3 pos = blockTarget.blockPos.getCenter();
+                Vec3 pos = blockTarget.blockPos().getCenter();
                 StandEntity stand = power.getSummonedStandEntity();
                 DamageSource source = new DamageSource(DamageUtil.type(level, AddonDamageTypes.STAND_EXPLOSION),
                         null, stand, pos);
                 DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(level, null, source, pos.x, pos.y, pos.z,
                         5.0f, false, Explosion.BlockInteraction.KEEP);
-                PacketDistributor.sendToPlayersTrackingChunk((ServerLevel) level, level.getChunkAt(blockTarget.blockPos).getPos(), new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null));
+                PacketDistributor.sendToPlayersTrackingChunk((ServerLevel) level, level.getChunkAt(blockTarget.blockPos()).getPos(), new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null));
                 explosion.explode();
             }
         }

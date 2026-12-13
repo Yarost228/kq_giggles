@@ -1,21 +1,29 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands.effect;
 
+import com.dikiytechies.ripples_kq.init.AddonEntityDataSerializers;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.github.standobyte.jojo.entityattachment.syncheddata.SyncedDataHolderExtended;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class BombEffect extends StandEffectInstance {
-    // fixme sync it with packet
-    protected BombType type;
-    protected BlockTarget blockTarget;
+public class BombEffect extends StandEffectInstance implements SyncedDataHolderExtended {
+    public static final EntityDataAccessor<BombType> BOMB_TYPE = SynchedEntityData.defineId(BombEffect.class, AddonEntityDataSerializers.BOMB_TYPE.get());
+    protected static final EntityDataAccessor<BlockTarget> BLOCK_TARGET = SynchedEntityData.defineId(BombEffect.class, AddonEntityDataSerializers.BLOCK_TARGET.get());
 
     public BombEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
@@ -33,13 +41,13 @@ public class BombEffect extends StandEffectInstance {
 
     @Override
     protected void start() {
-        if (!this.level.isClientSide() && this.type == null) this.remove();
+        if (!this.level.isClientSide() && getBombType() == null) this.remove();
     }
 
     @Override
     protected void tick() {
         if (!level.isClientSide()) {
-            boolean hasTarget = switch (type) {
+            boolean hasTarget = switch (getBombType()) {
                 case ENTITY -> getTarget() != null;
                 case BLOCK -> getBlock() != null;
                 case null -> false;
@@ -62,9 +70,9 @@ public class BombEffect extends StandEffectInstance {
     }
 
     public void explode() {
-        switch (type) {
+        switch (getBombType()) {
             case ENTITY -> { if (this.getTarget() instanceof Entity entity) explode(entity); }
-            case BLOCK -> { if (this.blockTarget != null) explode(blockTarget); }
+            case BLOCK -> { if (getBlock() != null) explode(getBlock()); }
             case null, default -> {}
         }
     }
@@ -91,32 +99,52 @@ public class BombEffect extends StandEffectInstance {
     }
 
     public @Nullable BlockTarget getBlock() {
-        return blockTarget;
+        return synchedData.get(BLOCK_TARGET);
+    }
+
+    public void setBlock(BlockTarget blockTarget) {
+        synchedData.set(BLOCK_TARGET, blockTarget);
     }
 
     @Override
     public StandEffectInstance withTarget(Entity target) {
-        this.type = BombType.ENTITY;
+        setBombType(BombType.ENTITY);
         return super.withTarget(target);
     }
 
     public StandEffectInstance withBlock(BlockTarget blockTarget) {
-        this.type = BombType.BLOCK;
-        this.blockTarget = blockTarget;
+        setBombType(BombType.BLOCK);
+        setBlock(blockTarget);
         return this;
     }
 
     public BombType getBombType() {
-        return this.type;
+        return synchedData.get(BOMB_TYPE);
     }
 
-    public static class BlockTarget {
-        public BlockState blockState;
-        public BlockPos blockPos;
+    public void setBombType(BombType type) {
+        synchedData.set(BOMB_TYPE, type);
+    }
 
-        public BlockTarget(BlockState blockState, BlockPos blockPos) {
-            this.blockState = blockState;
-            this.blockPos = blockPos;
+    @Override
+    public void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(BOMB_TYPE, BombType.ENTITY);
+        builder.define(BLOCK_TARGET, new BlockTarget(Blocks.AIR.defaultBlockState(), BlockPos.ZERO));
+    }
+
+    @Override
+    public <T> void onSyncedDataUpdated(T oldValue, T newValue, EntityDataAccessor<T> dataAccessor) {
+
+    }
+
+    public record BlockTarget(BlockState blockState, BlockPos blockPos) {
+        public static final StreamCodec<? super FriendlyByteBuf, BlockTarget> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), BlockTarget::blockState,
+                BlockPos.STREAM_CODEC, BlockTarget::blockPos,
+            BlockTarget::new);
+
+        public BlockTarget copy() {
+            return new BlockTarget(this.blockState, this.blockPos);
         }
     }
 

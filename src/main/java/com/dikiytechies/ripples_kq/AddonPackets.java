@@ -1,6 +1,5 @@
 package com.dikiytechies.ripples_kq;
 
-import com.dikiytechies.ripples_kq.network.toClient.BombEffectBlockSyncPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -12,8 +11,6 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class AddonPackets {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
-
-        registerPacket(registrar, PayloadRegistrar::playToClient, new BombEffectBlockSyncPacket.Handler(RipplesAddon.resLoc("bomb_effect_sync")));
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

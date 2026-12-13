@@ -64,6 +64,6 @@ public class BombMarkerRenderer extends MarkerRenderer {
 
         var effects = power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get());
         effects.filter(e -> e.getBombType() == BombEffect.BombType.BLOCK && e.getBlock() != null)
-                .forEach(e -> list.add(new MarkerInstance(blockMarkerPos(e.getBlock().blockPos))));
+                .forEach(e -> list.add(new MarkerInstance(blockMarkerPos(e.getBlock().blockPos()))));
     }
 }
