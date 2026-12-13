@@ -3,6 +3,8 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -15,12 +17,21 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TouchAbility extends StandEntityAbility {
+    // todo touch-only bomb plant config
+
     public TouchAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, Touch::new);
+        usageGroup = AbilityUsageGroup.UTILITY;
+        setButtonHoldPhase(ActionPhase.PERFORM);
     }
 
     public static class Touch extends EntityActionInstance {
         public Touch(EntityActionType ability) { super(ability); }
+
+        @Override
+        public void onButtonStopHold() {
+            actionPerformEnd();
+        }
 
         @Override
         public void actionPerformEnd() {
